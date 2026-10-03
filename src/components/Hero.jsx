@@ -188,19 +188,22 @@ export default function Hero({
             <div className="mt-3.5 flex items-center justify-center gap-2 flex-wrap text-xs text-slate-400">
               <span className="text-slate-500 font-medium">Trending Vouchers:</span>
               {[
-                { label: 'AWS Associate ₹3,500', query: 'SAA-C03', hot: true },
-                { label: 'Azure Any ₹3,500', query: 'AZ-104', hot: true },
-                { label: 'Databricks ₹6,500', query: 'Databricks', hot: false },
-                { label: 'Salesforce ₹12,000', query: 'ADM-201', hot: false },
-                { label: 'GCP PCA ₹7,000', query: 'PCA', hot: false },
-                { label: 'CompTIA Sec+ ₹15,000', query: 'Security+', hot: true }
+                { label: 'AWS Associate ₹3,500', provider: 'aws', hot: true },
+                { label: 'Azure Any ₹3,500', provider: 'azure', hot: true },
+                { label: 'Databricks ₹6,500', provider: 'databricks', hot: false },
+                { label: 'Salesforce ₹12,000', provider: 'salesforce', hot: false },
+                { label: 'GCP PCA ₹7,000', provider: 'gcp', hot: false },
+                { label: 'CompTIA Sec+ ₹15,000', provider: 'comptia', hot: true }
               ].map((item) => (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => {
-                    if (onSearchSubmit) {
-                      onSearchSubmit(item.query);
+                    setSelectedProvider(item.provider);
+                    setSearchQuery('');
+                    const catalog = document.getElementById('catalog-section');
+                    if (catalog) {
+                      catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                   }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 ${

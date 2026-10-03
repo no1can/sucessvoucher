@@ -29,10 +29,12 @@ export default function ProviderFilter({
   onSelectProvider, 
   selectedLevel, 
   onSelectLevel, 
+  searchQuery,
+  onClearSearch,
   sortBy, 
-  onSelectSort,
-  voucherCounts,
-  totalVisible
+  onSelectSort, 
+  voucherCounts, 
+  totalVisible 
 }) {
   return (
     <div className="space-y-5">
@@ -77,7 +79,10 @@ export default function ProviderFilter({
           return (
             <button
               key={p.id}
-              onClick={() => onSelectProvider(p.id)}
+              onClick={() => {
+                onSelectProvider(p.id);
+                if (onClearSearch) onClearSearch();
+              }}
               className={`flex-shrink-0 flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all duration-200 ${
                 isSelected
                   ? 'bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 border-indigo-400 text-white shadow-lg shadow-indigo-600/30 scale-[1.02]'
@@ -106,7 +111,10 @@ export default function ProviderFilter({
           {['all', 'Foundational', 'Associate', 'Professional'].map((lvl) => (
             <button
               key={lvl}
-              onClick={() => onSelectLevel(lvl)}
+              onClick={() => {
+                onSelectLevel(lvl);
+                if (onClearSearch) onClearSearch();
+              }}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 selectedLevel === lvl
                   ? 'bg-indigo-600 text-white border border-indigo-400 shadow-sm'
@@ -123,6 +131,26 @@ export default function ProviderFilter({
           <span>Pearson VUE Validated</span>
         </div>
       </div>
+
+      {/* Active Search Filter Banner */}
+      {searchQuery && (
+        <div className="flex items-center justify-between gap-3 bg-indigo-950/50 border border-indigo-500/40 p-3 rounded-2xl text-xs backdrop-blur-md">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-slate-300">Filtering vouchers matching:</span>
+            <span className="font-bold text-white bg-indigo-600/30 px-2 py-0.5 rounded-md font-mono border border-indigo-500/30">
+              "{searchQuery}"
+            </span>
+            <span className="text-emerald-400 font-semibold">({totalVisible} vouchers found)</span>
+          </div>
+          <button
+            type="button"
+            onClick={onClearSearch}
+            className="text-xs font-bold text-indigo-300 hover:text-white bg-indigo-600/30 hover:bg-indigo-600/60 px-3 py-1.5 rounded-xl border border-indigo-500/40 transition-colors flex items-center gap-1 shadow-sm"
+          >
+            <span>Show All Vouchers ✕</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

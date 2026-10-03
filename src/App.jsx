@@ -272,9 +272,14 @@ export default function App() {
         {/* Filters and Tabs */}
         <ProviderFilter
           selectedProvider={selectedProvider}
-          onSelectProvider={setSelectedProvider}
+          onSelectProvider={handleSelectProvider}
           selectedLevel={selectedLevel}
-          onSelectLevel={setSelectedLevel}
+          onSelectLevel={(lvl) => {
+            setSelectedLevel(lvl);
+            setSearchQuery('');
+          }}
+          searchQuery={searchQuery}
+          onClearSearch={() => setSearchQuery('')}
           sortBy={sortBy}
           onSelectSort={setSortBy}
           voucherCounts={voucherCounts}

@@ -335,31 +335,31 @@ export default function CheckoutModal({
               </div>
             </div>
 
-            {/* Dynamic Payment Box Simulation */}
+            {/* Dynamic Payment Box with Real PhonePe QR */}
             {paymentMethod === 'upi' && (
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-3">
-                <div className="inline-block p-3 bg-white rounded-xl shadow-lg">
-                  {/* Mock QR SVG */}
-                  <svg className="w-32 h-32 text-black" viewBox="0 0 100 100" fill="currentColor">
-                    <rect x="0" y="0" width="30" height="30" />
-                    <rect x="5" y="5" width="20" height="20" fill="white" />
-                    <rect x="10" y="10" width="10" height="10" />
-                    <rect x="70" y="0" width="30" height="30" />
-                    <rect x="75" y="5" width="20" height="20" fill="white" />
-                    <rect x="80" y="10" width="10" height="10" />
-                    <rect x="0" y="70" width="30" height="30" />
-                    <rect x="5" y="75" width="20" height="20" fill="white" />
-                    <rect x="10" y="80" width="10" height="10" />
-                    <rect x="40" y="10" width="10" height="10" />
-                    <rect x="55" y="25" width="10" height="10" />
-                    <rect x="40" y="40" width="20" height="20" />
-                    <rect x="70" y="55" width="15" height="10" />
-                    <rect x="40" y="70" width="15" height="20" />
-                    <rect x="70" y="80" width="20" height="10" />
-                  </svg>
+              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-3">
+                <div className="inline-block p-2 bg-black rounded-2xl shadow-xl border border-white/10 max-w-[210px]">
+                  <img 
+                    src="/upi-qr.jpg" 
+                    alt="PhonePe UPI QR Code - Satyam Singh" 
+                    className="w-full h-auto rounded-xl object-contain shadow-md"
+                  />
                 </div>
-                <div className="text-xs text-slate-300">
-                  Scan with any UPI App or Pay to UPI ID: <strong className="text-indigo-400 font-mono">successvoucher@icici</strong>
+                <div className="space-y-2 text-xs">
+                  <div className="text-slate-300">
+                    Scan with any UPI App (<span className="text-emerald-400 font-semibold">PhonePe, Google Pay, Paytm, BHIM</span>)
+                  </div>
+                  <div className="inline-flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-700/80">
+                    <span className="text-slate-400 text-[11px]">UPI ID:</span>
+                    <strong className="text-indigo-300 font-mono text-xs">successvouchers@ybl</strong>
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard('successvouchers@ybl')}
+                      className="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold transition-colors ml-1"
+                    >
+                      {copiedCode ? 'Copied!' : 'Copy'}
+                    </button>
+                  </div>
                 </div>
               </div>
             )}

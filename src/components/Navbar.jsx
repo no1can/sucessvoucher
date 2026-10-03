@@ -35,9 +35,11 @@ export default function Navbar({
           <span className="hidden md:inline text-slate-300">
             Official Pearson VUE & Webassessor Certification Vouchers
           </span>
-          <span className="text-amber-300 flex items-center gap-1 font-bold">
+          <span className="text-amber-300 flex items-center gap-1.5 font-bold">
             <Sparkles className="w-3 h-3 text-amber-300 animate-spin" />
-            Code: <span className="bg-amber-400/20 px-1.5 py-0.5 rounded text-amber-200 font-mono">PASS500</span> for Flat ₹500 / $10 Off
+            <span className="bg-amber-400/15 px-2 py-0.5 rounded-full border border-amber-400/30 text-amber-200">
+              ALL EXAM SUPPORT POSSIBLE • 100% PASSING GUARANTEE ELSE FREE VOUCHER
+            </span>
           </span>
           <span className="hidden lg:inline text-indigo-300 font-semibold">• 15-Min WhatsApp Delivery</span>
         </div>

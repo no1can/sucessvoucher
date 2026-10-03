@@ -73,7 +73,7 @@ export const PROVIDERS = [
     id: 'gcp',
     name: 'Google Cloud (GCP)',
     fullName: 'Google Cloud Platform',
-    logo: '/logos/gcp.svg',
+    logo: '/logos/gcp.webp',
     tagline: 'Cloud Digital Leader, ACE, Professional Architect & Data Engineer',
     startingPriceINR: 2500,
     startingPriceUSD: 30,

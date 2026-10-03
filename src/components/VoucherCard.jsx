@@ -129,10 +129,10 @@ export default function VoucherCard({
         <div className="grid grid-cols-2 gap-2 mb-2">
           <button
             onClick={() => onBuyNow(voucher)}
-            className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-1.5 active:scale-[0.98]"
+            className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center gap-1.5 active:scale-[0.98]"
           >
-            <Zap className="w-3.5 h-3.5 fill-current text-amber-300" />
-            <span>Buy Now</span>
+            <MessageCircle className="w-3.5 h-3.5 fill-white" />
+            <span>Buy on WhatsApp</span>
           </button>
 
           <button
@@ -154,15 +154,10 @@ export default function VoucherCard({
             <span>How to Redeem</span>
           </button>
 
-          <a
-            href={`https://wa.me/918604798160?text=${whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 transition-colors"
-          >
-            <MessageCircle className="w-3 h-3 fill-emerald-400" />
-            <span>WhatsApp Buy</span>
-          </a>
+          <span className="text-emerald-400 font-semibold flex items-center gap-1">
+            <ShieldCheck className="w-3 h-3 text-emerald-400" />
+            <span>Instant Delivery</span>
+          </span>
         </div>
       </div>
     </div>

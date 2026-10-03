@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, CreditCard, MessageSquareCode, ShieldCheck } from 'lucide-react';
+import { Search, MessageCircle, ShieldCheck } from 'lucide-react';
 
 export default function HowItWorks() {
   const steps = [
@@ -13,18 +13,18 @@ export default function HowItWorks() {
     },
     {
       step: '02',
-      title: 'Pay Securely via UPI or Card',
-      desc: 'Checkout instantly with your preferred payment method — UPI (GPay, PhonePe, Paytm), Debit/Credit Card, or International gateway.',
-      icon: CreditCard,
-      color: 'from-purple-500 to-pink-600',
+      title: 'Connect & Pay on WhatsApp',
+      desc: 'Directly chat with our representative on WhatsApp (+91 86047 98160) to confirm your exam voucher and pay securely via UPI (PhonePe, GPay, Paytm).',
+      icon: MessageCircle,
+      color: 'from-emerald-500 to-teal-600',
       badge: 'Step 2'
     },
     {
       step: '03',
-      title: 'Get Official Code on WhatsApp',
-      desc: 'Within 10-20 minutes, your 100% genuine Pearson VUE / Webassessor voucher code is delivered to your WhatsApp and Email with redemption instructions.',
-      icon: MessageSquareCode,
-      color: 'from-emerald-500 to-teal-600',
+      title: 'Instant Voucher Delivery',
+      desc: 'Receive your 100% genuine Pearson VUE / Webassessor voucher code directly on WhatsApp within 10-15 minutes with complete redemption guidance.',
+      icon: ShieldCheck,
+      color: 'from-indigo-500 to-purple-600',
       badge: 'Step 3'
     }
   ];

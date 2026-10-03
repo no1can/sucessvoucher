@@ -6,7 +6,6 @@ import ProviderFilter from './components/ProviderFilter';
 import VoucherCard from './components/VoucherCard';
 import VoucherModal from './components/VoucherModal';
 import CartDrawer from './components/CartDrawer';
-import CheckoutModal from './components/CheckoutModal';
 import ComparisonTable from './components/ComparisonTable';
 import HowItWorks from './components/HowItWorks';
 import ReviewsSection from './components/ReviewsSection';
@@ -56,7 +55,6 @@ export default function App() {
   // Modals & Drawers
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedVoucherForModal, setSelectedVoucherForModal] = useState(null);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isValidatorOpen, setIsValidatorOpen] = useState(false);
   const [coupon, setCoupon] = useState(null);
@@ -89,14 +87,20 @@ export default function App() {
   };
 
   const handleBuyNow = (voucher) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === voucher.id);
-      if (existing) {
-        return prev;
-      }
-      return [{ ...voucher, quantity: 1 }];
-    });
-    setIsCheckoutOpen(true);
+    const isINR = currency === 'INR';
+    const priceStr = isINR 
+      ? `₹${(voucher.salePriceINR || voucher.priceINR).toLocaleString('en-IN')}` 
+      : `$${voucher.salePriceUSD}`;
+    const text = encodeURIComponent(
+      `Hello SuccessVoucher! I want to buy the exam voucher:\n\n` +
+      `📌 *Exam:* ${voucher.title}\n` +
+      `🏷️ *Code:* ${voucher.code}\n` +
+      `💰 *Price:* ${priceStr}\n` +
+      `🛡️ *Package:* ${voucher.retakeOption || 'Standard Voucher'}\n` +
+      `🌐 *Platform:* ${voucher.testingPlatform}\n\n` +
+      `Please share payment details.`
+    );
+    window.open(`https://wa.me/918604798160?text=${text}`, '_blank');
   };
 
   const handleUpdateQuantity = (id, newQty) => {
@@ -300,20 +304,9 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveFromCart}
         onClearCart={handleClearCart}
-        onProceedCheckout={() => setIsCheckoutOpen(true)}
         currency={currency}
         coupon={coupon}
         onApplyCoupon={setCoupon}
-      />
-
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        cart={cart}
-        currency={currency}
-        coupon={coupon}
-        onClearCart={handleClearCart}
-        onOrderCompleted={handleOrderCompleted}
       />
 
       <VoucherModal

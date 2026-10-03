@@ -161,23 +161,35 @@ export default function VoucherModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between">
+        <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-3">
           <a
             href={`https://wa.me/918604798160?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-semibold"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-emerald-400 font-semibold"
           >
             <MessageCircle className="w-4 h-4 fill-emerald-400" />
-            <span>Questions? Ask on WhatsApp</span>
+            <span>Chat: +91 86047 98160</span>
           </a>
 
-          <button
-            onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300"
-          >
-            Close
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onClose}
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors"
+            >
+              Close
+            </button>
+            <a
+              href={`https://wa.me/918604798160?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs shadow-lg shadow-emerald-600/30 inline-flex items-center gap-1.5 transition-all"
+            >
+              <MessageCircle className="w-3.5 h-3.5 fill-white" />
+              <span>Buy on WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

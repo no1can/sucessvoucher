@@ -1018,7 +1018,7 @@ export const FAQS = [
     a: 'Our vouchers have long shelf lives, typically 6 to 12 months from the date of purchase. You can book and take the exam anytime before the stated expiry date.'
   },
   {
-    q: 'Can I pay via UPI (GPay / PhonePe / Paytm) or International Cards?',
-    a: 'Yes! We support all Indian UPI apps, Net Banking, Debit/Credit Cards, as well as International payments (Stripe/PayPal/Crypto USDT) for candidates booking globally.'
+    q: 'How do I pay and receive my exam voucher?',
+    a: 'Simply click "Buy on WhatsApp" or message our official WhatsApp (+91 86047 98160). We will confirm your exam code, share direct UPI payment details (PhonePe, GPay, Paytm, BHIM), and deliver your 100% verified voucher code within 10-15 minutes.'
   }
 ];

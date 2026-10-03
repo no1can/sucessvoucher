@@ -9,7 +9,8 @@ import {
   Tag, 
   Check, 
   ShieldCheck,
-  Zap
+  Zap,
+  MessageCircle
 } from 'lucide-react';
 
 export default function CartDrawer({ 
@@ -244,16 +245,28 @@ export default function CartDrawer({
                 </div>
               </div>
 
-              {/* Checkout Button */}
+              {/* Order on WhatsApp Button */}
               <button
                 onClick={() => {
-                  onProceedCheckout();
+                  const isINR = currency === 'INR';
+                  const itemsList = cart.map((item) => {
+                    const price = isINR 
+                      ? `₹${(item.salePriceINR * item.quantity).toLocaleString('en-IN')}` 
+                      : `$${item.salePriceUSD * item.quantity}`;
+                    return `• *${item.title}* (${item.code}) x${item.quantity} = ${price}`;
+                  }).join('\n');
+                  const totalStr = isINR ? `₹${finalTotal.toLocaleString('en-IN')}` : `$${finalTotal}`;
+                  const couponStr = coupon ? `\n• Coupon Applied: *${coupon.code}*` : '';
+                  const message = encodeURIComponent(
+                    `Hello SuccessVoucher! I want to order the vouchers in my cart:\n\n${itemsList}${couponStr}\n\n*Total Payable: ${totalStr}*\n\nPlease share payment details.`
+                  );
+                  window.open(`https://wa.me/918604798160?text=${message}`, '_blank');
                   onClose();
                 }}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2 group transition-all"
+                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-sm shadow-xl shadow-emerald-600/30 flex items-center justify-center gap-2 group transition-all active:scale-[0.99]"
               >
-                <Zap className="w-4 h-4 fill-current text-amber-300" />
-                <span>Proceed to Checkout</span>
+                <MessageCircle className="w-4 h-4 fill-white" />
+                <span>Order on WhatsApp (+91 86047 98160)</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 

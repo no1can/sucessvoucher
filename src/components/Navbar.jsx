@@ -46,14 +46,13 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-18">
           {/* Official Brand Logo */}
-          {/* Official Brand Logo */}
           <div className="flex items-center gap-3">
             <a href="#" className="flex items-center gap-2 group">
-              <div className="bg-white px-3 py-1.5 rounded-xl shadow-lg border border-slate-700/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center">
+              <div className="bg-white px-3.5 py-1.5 rounded-2xl shadow-xl border border-white/20 group-hover:scale-105 transition-all duration-200 flex items-center justify-center">
                 <img 
                   src="/logo.png" 
                   alt="Success Voucher Official Logo" 
-                  className="h-9 sm:h-11 w-auto max-w-[170px] sm:max-w-[210px] object-contain" 
+                  className="h-10 sm:h-12 w-auto max-w-[200px] sm:max-w-[240px] object-contain" 
                 />
               </div>
             </a>

@@ -143,6 +143,39 @@ export default function App() {
     }
   };
 
+  // Provider Navigation & Scroll Helpers
+  const handleSelectProvider = (providerId) => {
+    setSelectedProvider(providerId);
+    setSearchQuery('');
+    setSelectedLevel('all');
+    setTimeout(() => {
+      const catalog = document.getElementById('catalog-section');
+      if (catalog) {
+        catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 50);
+  };
+
+  const handleSearchChange = (val) => {
+    setSearchQuery(val);
+    if (val.trim() && selectedProvider !== 'all') {
+      setSelectedProvider('all');
+    }
+  };
+
+  const handleSearchSubmit = (query) => {
+    if (typeof query === 'string') {
+      setSearchQuery(query);
+    }
+    setSelectedProvider('all');
+    setTimeout(() => {
+      const catalog = document.getElementById('catalog-section');
+      if (catalog) {
+        catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 50);
+  };
+
   // Provider voucher counts calculation
   const voucherCounts = useMemo(() => {
     const counts = { all: vouchers.length };
@@ -209,7 +242,7 @@ export default function App() {
         currency={currency}
         onToggleCurrency={() => setCurrency(prev => prev === 'INR' ? 'USD' : 'INR')}
         selectedProvider={selectedProvider}
-        onSelectProvider={setSelectedProvider}
+        onSelectProvider={handleSelectProvider}
         onOpenAdmin={() => setIsAdminOpen(true)}
         onOpenValidator={() => setIsValidatorOpen(true)}
       />
@@ -217,15 +250,19 @@ export default function App() {
       {/* Hero Section */}
       <Hero
         searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
+        setSearchQuery={handleSearchChange}
+        onSearchSubmit={handleSearchSubmit}
         selectedProvider={selectedProvider}
-        setSelectedProvider={setSelectedProvider}
+        setSelectedProvider={handleSelectProvider}
         currency={currency}
+        vouchers={vouchers}
+        onBuyNow={handleBuyNow}
+        onViewDetails={setSelectedVoucherForModal}
       />
 
       {/* Explore by Provider Showcase with Official Logos */}
       <ProviderShowcase
-        onSelectProvider={setSelectedProvider}
+        onSelectProvider={handleSelectProvider}
         currency={currency}
         voucherCounts={voucherCounts}
       />
@@ -294,7 +331,7 @@ export default function App() {
       <FAQSection />
 
       {/* Footer */}
-      <Footer onSelectProvider={setSelectedProvider} />
+      <Footer onSelectProvider={handleSelectProvider} />
 
       {/* Modals & Slide-overs */}
       <CartDrawer

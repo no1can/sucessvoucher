@@ -47,7 +47,15 @@ export default function Navbar({
         <div className="flex items-center justify-between h-16 sm:h-18">
           {/* Official Brand Logo */}
           <div className="flex items-center gap-3">
-            <a href="#" className="flex items-center gap-2 group">
+            <a 
+              href="#" 
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectProvider('all');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="flex items-center gap-2 group"
+            >
               <div className="bg-white px-3.5 py-1.5 rounded-2xl shadow-xl border border-white/20 group-hover:scale-105 transition-all duration-200 flex items-center justify-center">
                 <img 
                   src="/logo.png" 
@@ -59,7 +67,7 @@ export default function Navbar({
           </div>
 
           {/* Quick Providers Navigation Bar */}
-          <nav className="hidden xl:flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-white/[0.06]">
+          <nav className="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-white/[0.06]">
             {PROVIDERS.slice(1).map((p) => {
               const isActive = selectedProvider === p.id;
               return (
@@ -103,6 +111,25 @@ export default function Navbar({
                 $ USD
               </button>
             </div>
+
+            {/* Quick Search Trigger */}
+            <button
+              onClick={() => {
+                const searchEl = document.querySelector('input[type="text"]');
+                if (searchEl) {
+                  searchEl.focus();
+                  searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                  const catalog = document.getElementById('catalog-section');
+                  if (catalog) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/[0.08] text-xs font-medium transition-all flex items-center gap-1.5"
+              title="Search Vouchers"
+            >
+              <Search className="w-3.5 h-3.5 text-indigo-400" />
+              <span className="hidden md:inline text-[11px] font-semibold">Search</span>
+            </button>
 
             {/* Verify Voucher Modal Trigger */}
             <button

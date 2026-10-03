@@ -1,0 +1,185 @@
+import React from 'react';
+import { 
+  X, 
+  ShieldCheck, 
+  Clock, 
+  CheckCircle2, 
+  ExternalLink, 
+  Zap, 
+  ShoppingBag, 
+  MessageCircle,
+  HelpCircle,
+  AlertTriangle
+} from 'lucide-react';
+import { PROVIDERS } from '../data/vouchers';
+
+export default function VoucherModal({ 
+  voucher, 
+  onClose, 
+  currency, 
+  onAddToCart, 
+  onBuyNow 
+}) {
+  if (!voucher) return null;
+
+  const providerMeta = PROVIDERS.find(p => p.id === voucher.provider) || {};
+  const isINR = currency === 'INR';
+  const salePrice = isINR ? `₹${voucher.salePriceINR.toLocaleString('en-IN')}` : `$${voucher.salePriceUSD}`;
+  const originalPrice = isINR ? `₹${voucher.originalPriceINR.toLocaleString('en-IN')}` : `$${voucher.originalPriceUSD}`;
+  const savings = isINR 
+    ? `₹${(voucher.originalPriceINR - voucher.salePriceINR).toLocaleString('en-IN')}` 
+    : `$${voucher.originalPriceUSD - voucher.salePriceUSD}`;
+
+  const whatsappMessage = encodeURIComponent(
+    `Hi SuccessVoucher team, I have questions about the ${voucher.title} (${voucher.code}) voucher.`
+  );
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div 
+        className="relative w-full max-w-2xl bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-start justify-between p-6 border-b border-slate-800 bg-slate-950/60">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <span className={`px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${providerMeta.bgBadge}`}>
+                {providerMeta.name}
+              </span>
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">
+                {voucher.level} Exam
+              </span>
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">
+                {voucher.discount}
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+              {voucher.title}
+            </h2>
+            <p className="text-xs font-mono text-indigo-400 mt-1">
+              Official Exam Code: {voucher.code} • Portal: {voucher.testingPlatform}
+            </p>
+          </div>
+
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Content Body */}
+        <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+          {/* Price Overview Banner */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div>
+              <div className="text-xs text-slate-400">Exclusive Reseller Price</div>
+              <div className="flex items-baseline gap-3 mt-1">
+                <span className="text-3xl font-extrabold text-white">{salePrice}</span>
+                <span className="text-sm text-slate-500 line-through">{originalPrice}</span>
+                <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                  Save {savings}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  onBuyNow(voucher);
+                  onClose();
+                }}
+                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 flex items-center gap-1.5"
+              >
+                <Zap className="w-3.5 h-3.5 fill-current" />
+                <span>Buy Now</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  onAddToCart(voucher);
+                  onClose();
+                }}
+                className="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 flex items-center gap-1.5"
+              >
+                <ShoppingBag className="w-3.5 h-3.5 text-indigo-400" />
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Description */}
+          <div>
+            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+              About This Voucher
+            </h4>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              {voucher.description}
+            </p>
+          </div>
+
+          {/* Features / Inclusions */}
+          <div>
+            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">
+              What Is Included In This Package
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {voucher.features?.map((feat, idx) => (
+                <div key={idx} className="flex items-start gap-2 p-2.5 rounded-lg bg-slate-950/50 border border-slate-800/80 text-xs text-slate-300">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <span>{feat}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Step-by-Step Redemption Guide */}
+          <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/20 space-y-3">
+            <h4 className="text-sm font-bold text-indigo-300 flex items-center gap-2">
+              <ExternalLink className="w-4 h-4" />
+              How to Redeem on {voucher.testingPlatform}
+            </h4>
+            <ol className="list-decimal list-inside space-y-2 text-xs text-slate-300">
+              <li>Log in to your official candidate portal (<strong className="text-white">{voucher.testingPlatform}</strong>).</li>
+              <li>Select exam <strong className="text-indigo-300">{voucher.code}</strong> and choose your preferred date, time slot, and mode (Home Proctored or Test Center).</li>
+              <li>At the final payment review screen, look for the field labeled <strong>"Promo Code / Voucher Code"</strong>.</li>
+              <li>Paste the official voucher code provided by SuccessVoucher and click Apply.</li>
+              <li>The balance will adjust to <strong>0.00</strong>. Complete the booking and receive your official confirmation!</li>
+            </ol>
+          </div>
+
+          {/* Guarantee Box */}
+          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-start gap-3">
+            <ShieldCheck className="w-6 h-6 text-emerald-400 flex-shrink-0 mt-0.5" />
+            <div className="text-xs text-slate-300">
+              <strong className="text-white block font-semibold mb-0.5">100% Replacement or Refund Warranty</strong>
+              All our codes are verified directly from authorized exam partner channels. In the unexpected event of a voucher error, our technical desk provides immediate replacement or full reimbursement.
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between">
+          <a
+            href={`https://wa.me/919876543210?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-semibold"
+          >
+            <MessageCircle className="w-4 h-4 fill-emerald-400" />
+            <span>Questions? Ask on WhatsApp</span>
+          </a>
+
+          <button
+            onClick={onClose}
+            className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

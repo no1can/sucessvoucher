@@ -103,7 +103,7 @@ export default function VoucherValidatorModal({ isOpen, onClose }) {
 
           <div className="pt-2 text-center">
             <a
-              href="https://wa.me/919876543210?text=Hi%20SuccessVoucher,%20I%20want%20to%20verify%20a%20voucher%20code"
+              href="https://wa.me/918604798160?text=Hi%20SuccessVoucher,%20I%20want%20to%20verify%20a%20voucher%20code"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-emerald-400 hover:underline inline-flex items-center gap-1"

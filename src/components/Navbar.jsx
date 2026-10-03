@@ -45,30 +45,16 @@ export default function Navbar({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-18">
-          {/* Logo with high-tech badge */}
+          {/* Official Brand Logo */}
+          {/* Official Brand Logo */}
           <div className="flex items-center gap-3">
-            <a href="#" className="flex items-center gap-3 group">
-              <div className="relative">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 p-[1.5px] shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-all duration-300">
-                  <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                    <ShieldCheck className="w-5 h-5 text-indigo-400 group-hover:text-cyan-300 transition-colors" />
-                  </div>
-                </div>
-                <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full" />
-              </div>
-
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-heading font-extrabold text-xl tracking-tight text-white">
-                    Success<span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-400 bg-clip-text text-transparent">Voucher</span>
-                  </span>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold uppercase tracking-wider">
-                    PRO
-                  </span>
-                </div>
-                <span className="text-[10px] text-slate-400 font-medium tracking-wide -mt-0.5">
-                  Authorized IT Certification Marketplace
-                </span>
+            <a href="#" className="flex items-center gap-2 group">
+              <div className="bg-white px-3 py-1.5 rounded-xl shadow-lg border border-slate-700/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center">
+                <img 
+                  src="/logo.png" 
+                  alt="Success Voucher Official Logo" 
+                  className="h-9 sm:h-11 w-auto max-w-[170px] sm:max-w-[210px] object-contain" 
+                />
               </div>
             </a>
           </div>
@@ -140,7 +126,7 @@ export default function Navbar({
 
             {/* WhatsApp Direct Buy Header Button */}
             <a
-              href="https://wa.me/919876543210?text=Hi%20SuccessVoucher!%20I%20want%20to%20inquire%20about%20discounted%20exam%20vouchers."
+              href="https://wa.me/918604798160?text=Hi%20SuccessVoucher!%20I%20want%20to%20inquire%20about%20discounted%20exam%20vouchers."
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600/30 hover:border-emerald-500/50 text-xs font-bold transition-all shadow-sm group"

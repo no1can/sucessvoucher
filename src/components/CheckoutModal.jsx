@@ -176,7 +176,7 @@ export default function CheckoutModal({
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="e.g. +91 98765 43210"
+                  placeholder="e.g. +91 86047 98160"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
@@ -464,7 +464,7 @@ export default function CheckoutModal({
 
             <div className="flex items-center justify-center gap-3 pt-2">
               <a
-                href={`https://wa.me/919876543210?text=Hi%20SuccessVoucher,%20my%20Order%20ID%20is%20${completedOrder.orderId}.%20Can%20you%20help%20me%20schedule%20the%20exam?`}
+                href={`https://wa.me/918604798160?text=Hi%20SuccessVoucher,%20my%20Order%20ID%20is%20${completedOrder.orderId}.%20Can%20you%20help%20me%20schedule%20the%20exam?`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-2.5 px-4 rounded-xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/30 text-xs font-bold flex items-center gap-1.5"

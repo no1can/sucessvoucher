@@ -8,14 +8,16 @@ export default function Footer({ onSelectProvider }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Col 1: Brand & Bio */}
+          {/* Col 1: Brand & Bio */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
-                <ShieldCheck className="w-5 h-5" />
+              <div className="bg-white/95 px-2.5 py-1 rounded-xl shadow-md border border-white/20 inline-flex items-center justify-center">
+                <img 
+                  src="/logo.png" 
+                  alt="Success Voucher" 
+                  className="h-7 w-auto object-contain" 
+                />
               </div>
-              <span className="font-heading font-extrabold text-lg text-white">
-                Success<span className="text-indigo-400">Voucher</span>
-              </span>
             </div>
             <p className="text-slate-400 text-xs leading-relaxed">
               India & Global's premiere marketplace for authentic exam discount vouchers. Empowering cloud engineers, software developers, and IT students with affordable certification access.
@@ -73,7 +75,7 @@ export default function Footer({ onSelectProvider }) {
               <p>For bulk corporate orders or institutional discounts:</p>
               <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
                 <div className="text-white font-semibold">WhatsApp Helpline:</div>
-                <div className="text-emerald-400 font-mono">+91 98765 43210</div>
+                <a href="https://wa.me/918604798160" target="_blank" rel="noopener noreferrer" className="text-emerald-400 font-mono hover:underline block">+91 86047 98160</a>
                 <div className="text-[10px] text-slate-500">Available Monday - Sunday, 24/7</div>
               </div>
             </div>

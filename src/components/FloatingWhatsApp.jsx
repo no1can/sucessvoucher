@@ -5,7 +5,7 @@ export default function FloatingWhatsApp() {
   const [isOpen, setIsOpen] = useState(false);
   const [userMsg, setUserMsg] = useState('');
 
-  const defaultPhone = '919876543210';
+  const defaultPhone = '918604798160';
 
   const handleSend = (e) => {
     e.preventDefault();

@@ -184,9 +184,9 @@ export default function VoucherModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs shadow-lg shadow-emerald-600/30 inline-flex items-center gap-1.5 transition-all"
+              className="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold text-xs shadow-sm inline-flex items-center gap-1.5 transition-all"
             >
-              <MessageCircle className="w-3.5 h-3.5 fill-white" />
+              <MessageCircle className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
               <span>Buy on WhatsApp</span>
             </a>
           </div>

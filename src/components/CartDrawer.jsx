@@ -263,9 +263,9 @@ export default function CartDrawer({
                   window.open(`https://wa.me/918604798160?text=${message}`, '_blank');
                   onClose();
                 }}
-                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-sm shadow-xl shadow-emerald-600/30 flex items-center justify-center gap-2 group transition-all active:scale-[0.99]"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold text-sm shadow-md flex items-center justify-center gap-2 group transition-all active:scale-[0.99]"
               >
-                <MessageCircle className="w-4 h-4 fill-white" />
+                <MessageCircle className="w-4 h-4 fill-slate-950 text-slate-950" />
                 <span>Order on WhatsApp (+91 86047 98160)</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>

@@ -234,7 +234,7 @@ export default function App() {
   const totalCartItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-blue-600 selection:text-white">
       {/* Navigation Bar */}
       <Navbar
         cartCount={totalCartItemsCount}
@@ -289,10 +289,10 @@ export default function App() {
         {/* Catalog Grid */}
         <div className="mt-8">
           {filteredVouchers.length === 0 ? (
-            <div className="text-center py-16 px-4 rounded-2xl bg-slate-900/50 border border-slate-800">
-              <AlertCircle className="w-12 h-12 text-slate-500 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white">No exam vouchers found</h3>
-              <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+            <div className="text-center py-16 px-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <AlertCircle className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+              <h3 className="text-lg font-bold text-slate-900">No exam vouchers found</h3>
+              <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
                 No vouchers match your current search "{searchQuery}" or selected filters. Try searching by exam code or reset your filters.
               </p>
               <button
@@ -301,7 +301,7 @@ export default function App() {
                   setSelectedProvider('all');
                   setSelectedLevel('all');
                 }}
-                className="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all"
+                className="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-sm"
               >
                 Reset All Filters
               </button>

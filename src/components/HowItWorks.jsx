@@ -27,16 +27,16 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="py-16 sm:py-20 border-b border-slate-800/80 bg-slate-900/40">
+    <section className="py-16 sm:py-20 border-b border-slate-200 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Order Process
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-3">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
             How SuccessVoucher Works
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-2">
+          <p className="text-xs sm:text-sm text-slate-600 mt-2">
             Simple, direct, and zero hassle. Get your official Pearson VUE voucher in 3 easy steps.
           </p>
         </div>
@@ -47,27 +47,27 @@ export default function HowItWorks() {
             return (
               <div 
                 key={idx}
-                className="relative p-6 sm:p-7 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between shadow-sm"
+                className="relative p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="text-xs font-mono font-bold text-slate-400 bg-slate-800 px-2.5 py-1 rounded-md border border-slate-700">
+                    <span className="text-xs font-mono font-bold text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-2xs">
                       {item.badge}
                     </span>
-                    <span className="text-3xl font-black text-slate-800">
+                    <span className="text-3xl font-black text-slate-300">
                       {item.step}
                     </span>
                   </div>
 
-                  <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center mb-5">
                     <Icon className="w-6 h-6" />
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-white mb-2">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>

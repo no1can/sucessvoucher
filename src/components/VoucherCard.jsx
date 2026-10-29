@@ -28,7 +28,7 @@ export default function VoucherCard({
     : `$${voucher.originalPriceUSD - voucher.salePriceUSD}`;
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl bg-white border border-slate-200 hover:border-blue-400 p-5 transition-all duration-200 shadow-xs hover:shadow-lg hover:-translate-y-0.5">
+    <div className="group relative flex flex-col justify-between rounded-2xl bg-white border border-slate-200 card-hover p-5 animate-scale-in">
       {/* Top Header & Badges */}
       <div>
         <div className="flex items-start justify-between gap-2 mb-3">

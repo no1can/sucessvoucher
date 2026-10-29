@@ -36,13 +36,23 @@ export default function Hero({
     ).slice(0, 5);
   }, [searchQuery, vouchers]);
 
+  const partnerPortals = [
+    'PEARSON VUE AUTHORIZED',
+    'KRYTERION WEBASSESSOR',
+    'AWS CERTIFIED',
+    'MICROSOFT LEARN',
+    'COMPTIA AUTHORIZED',
+    'SALESFORCE KRYTERION',
+    'DATABRICKS CERTIFIED'
+  ];
+
   return (
-    <div className="relative pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200 bg-gradient-to-b from-blue-50/40 via-white to-white">
+    <div className="relative pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200 bg-gradient-to-b from-blue-50/40 via-white to-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-4xl mx-auto">
-          {/* Trust Authority Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-semibold mb-6 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+          {/* Trust Authority Badge with Float Animation */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-semibold mb-6 shadow-xs animate-float">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             <span>Pearson VUE & Kryterion Authorized Reseller Vouchers</span>
             <span className="text-emerald-700 font-bold">• 100% Guaranteed</span>
           </div>
@@ -50,7 +60,7 @@ export default function Hero({
           {/* Clean, Modern Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
             Official IT Certification Vouchers. <br className="hidden sm:block" />
-            <span className="text-blue-600">
+            <span className="text-blue-600 transition-colors">
               Pass Your Exam for Less.
             </span>
           </h1>
@@ -92,7 +102,7 @@ export default function Hero({
                   )}
                   <button
                     type="submit"
-                    className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition-all active:scale-95"
+                    className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition-all active:scale-95 hover:shadow-md"
                   >
                     <span>Search</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -103,7 +113,7 @@ export default function Hero({
 
             {/* Live Search Results Dropdown */}
             {searchQuery?.trim() && liveResults.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-30 p-2 text-left divide-y divide-slate-100 animate-in fade-in duration-150">
+              <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-30 p-2 text-left divide-y divide-slate-100 animate-scale-in">
                 <div className="px-3 py-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
                   <span>Matching Certification Vouchers</span>
                   <span className="text-blue-600 font-semibold">{liveResults.length} found</span>
@@ -144,7 +154,7 @@ export default function Hero({
                               e.stopPropagation();
                               if (onBuyNow) onBuyNow(v);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-[11px] font-bold transition-all flex items-center gap-1 shadow-2xs"
+                            className="px-2.5 py-1 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-[11px] font-bold transition-all flex items-center gap-1 shadow-2xs hover:scale-105 active:scale-95"
                           >
                             <MessageCircle className="w-3 h-3 fill-slate-950" />
                             <span>Buy</span>
@@ -191,7 +201,7 @@ export default function Hero({
                       catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-white text-slate-700 hover:text-blue-600 border border-slate-200 hover:border-blue-300 text-[11px] font-medium transition-all shadow-2xs hover:bg-blue-50/50"
+                  className="px-2.5 py-1 rounded-lg bg-white text-slate-700 hover:text-blue-600 border border-slate-200 hover:border-blue-300 text-[11px] font-medium transition-all shadow-2xs hover:bg-blue-50/50 hover:-translate-y-0.5"
                 >
                   {item.label}
                 </button>
@@ -199,9 +209,9 @@ export default function Hero({
             </div>
           </div>
 
-          {/* 4 Trust Features (Fintech & Edtech Clean White Cards) */}
+          {/* 4 Trust Features (Fintech & Edtech Clean White Cards with Hover Lift) */}
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-4xl mx-auto text-left">
-            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs card-hover">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-blue-50 text-blue-600 border border-blue-100">
                   <ShieldCheck className="w-5 h-5" />
@@ -213,7 +223,7 @@ export default function Hero({
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs card-hover">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100">
                   <Clock className="w-5 h-5" />
@@ -225,7 +235,7 @@ export default function Hero({
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs card-hover">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-amber-50 text-amber-600 border border-amber-100">
                   <RefreshCw className="w-5 h-5" />
@@ -237,7 +247,7 @@ export default function Hero({
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+            <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs card-hover">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-purple-50 text-purple-600 border border-purple-100">
                   <Headphones className="w-5 h-5" />
@@ -250,19 +260,24 @@ export default function Hero({
             </div>
           </div>
 
-          {/* Official Partner Strip */}
-          <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          {/* Official Partner Infinite Ticker */}
+          <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col items-center gap-3 text-xs text-slate-500">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-slate-700 font-semibold">Official Exam Portals Supported:</span>
+              <span className="text-slate-700 font-semibold">Official Exam Portals & Partner Testing Centers:</span>
             </div>
 
-            <div className="flex items-center gap-3 sm:gap-6 flex-wrap justify-center font-bold tracking-wider text-slate-600 text-[11px]">
-              <span className="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800">PEARSON VUE</span>
-              <span className="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800">KRYTERION WEBASSESSOR</span>
-              <span className="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800">AWS CERTIFICATION</span>
-              <span className="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800">MICROSOFT LEARN</span>
-              <span className="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800">COMPTIA</span>
+            <div className="w-full overflow-hidden relative">
+              <div className="flex items-center gap-4 py-1 animate-marquee">
+                {[...partnerPortals, ...partnerPortals].map((item, idx) => (
+                  <span 
+                    key={idx}
+                    className="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-bold tracking-wider text-[11px] whitespace-nowrap shadow-2xs hover:border-blue-300 transition-colors"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -1,16 +1,13 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ProviderShowcase from './components/ProviderShowcase';
 import ProviderFilter from './components/ProviderFilter';
 import VoucherCard from './components/VoucherCard';
 import VoucherModal from './components/VoucherModal';
 import CartDrawer from './components/CartDrawer';
-import ComparisonTable from './components/ComparisonTable';
 import HowItWorks from './components/HowItWorks';
 import FAQSection from './components/FAQSection';
 import VoucherValidatorModal from './components/VoucherValidatorModal';
-import AdminModal from './components/AdminModal';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
 import { INITIAL_VOUCHERS, PROVIDERS } from './data/vouchers';
@@ -18,14 +15,7 @@ import { Sparkles, AlertCircle, ShoppingBag } from 'lucide-react';
 
 export default function App() {
   // Load saved state or default
-  const [vouchers, setVouchers] = useState(() => {
-    try {
-      const saved = localStorage.getItem('sv_vouchers_v4');
-      return saved ? JSON.parse(saved) : INITIAL_VOUCHERS;
-    } catch {
-      return INITIAL_VOUCHERS;
-    }
-  });
+  const [vouchers, setVouchers] = useState(INITIAL_VOUCHERS);
 
   const [orders, setOrders] = useState(() => {
     try {
@@ -242,7 +232,6 @@ export default function App() {
         onToggleCurrency={() => setCurrency(prev => prev === 'INR' ? 'USD' : 'INR')}
         selectedProvider={selectedProvider}
         onSelectProvider={handleSelectProvider}
-        onOpenAdmin={() => setIsAdminOpen(true)}
         onOpenValidator={() => setIsValidatorOpen(true)}
       />
 
@@ -260,11 +249,6 @@ export default function App() {
       />
 
       {/* Explore by Provider Showcase with Official Logos */}
-      <ProviderShowcase
-        onSelectProvider={handleSelectProvider}
-        currency={currency}
-        voucherCounts={voucherCounts}
-      />
 
       {/* Main Store Catalog */}
       <main id="catalog-section" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20">
@@ -326,7 +310,6 @@ export default function App() {
       <HowItWorks />
 
       {/* Comparison table */}
-      <ComparisonTable />
 
       {/* Real candidate reviews */}
 
@@ -362,15 +345,6 @@ export default function App() {
         onClose={() => setIsValidatorOpen(false)}
       />
 
-      <AdminModal
-        isOpen={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
-        vouchers={vouchers}
-        onAddVoucher={handleAddVoucher}
-        onDeleteVoucher={handleDeleteVoucher}
-        onResetVouchers={handleResetVouchers}
-        orders={orders}
-      />
 
       {/* Floating WhatsApp Quick Consultation Widget */}
       <FloatingWhatsApp />

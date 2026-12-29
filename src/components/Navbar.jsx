@@ -17,7 +17,6 @@ export default function Navbar({
   onToggleCurrency, 
   onSelectProvider, 
   selectedProvider,
-  onOpenAdmin,
   onOpenValidator
 }) {
   return (
@@ -130,15 +129,6 @@ export default function Navbar({
               <span>Verify Code</span>
             </button>
 
-            {/* Admin Management Button */}
-            <button
-              onClick={onOpenAdmin}
-              className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 border border-slate-200 text-xs font-medium transition-all"
-              title="Open Admin Panel"
-            >
-              <Sliders className="w-3.5 h-3.5 text-slate-500" />
-              <span>Admin</span>
-            </button>
 
             {/* WhatsApp Direct Buy Header Button (Official WhatsApp Green) */}
             <a

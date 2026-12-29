@@ -1,15 +1,40 @@
 @import "tailwindcss";
 
+@theme {
+  --color-blue-50: #eef7f4;
+  --color-slate-50: #f7f8f6;
+  --color-blue-100: #d7ede6;
+  --color-slate-100: #eef0ec;
+  --color-blue-200: #b0dbcf;
+  --color-slate-200: #e0e4dd;
+  --color-blue-300: #7fc2b1;
+  --color-slate-300: #c9cfc5;
+  --color-blue-400: #4aa390;
+  --color-slate-400: #98a194;
+  --color-blue-500: #268773;
+  --color-slate-500: #6b7566;
+  --color-blue-600: #0f6b5c;
+  --color-slate-600: #515a4d;
+  --color-blue-700: #0c574b;
+  --color-slate-700: #3d453a;
+  --color-blue-800: #0b453d;
+  --color-slate-800: #282f26;
+  --color-blue-900: #093933;
+  --color-slate-900: #1a2019;
+  --color-blue-950: #05211e;
+  --color-slate-950: #0e120d;
+}
+
 @layer base {
   html, body, #root {
     background-color: #ffffff !important;
-    color: #0f172a;
+    color: #1a2019;
     letter-spacing: -0.011em;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   }
   
   h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
     letter-spacing: -0.025em;
   }
 }

@@ -8,7 +8,6 @@ import VoucherModal from './components/VoucherModal';
 import CartDrawer from './components/CartDrawer';
 import ComparisonTable from './components/ComparisonTable';
 import HowItWorks from './components/HowItWorks';
-import ReviewsSection from './components/ReviewsSection';
 import FAQSection from './components/FAQSection';
 import VoucherValidatorModal from './components/VoucherValidatorModal';
 import AdminModal from './components/AdminModal';
@@ -330,7 +329,6 @@ export default function App() {
       <ComparisonTable />
 
       {/* Real candidate reviews */}
-      <ReviewsSection />
 
       {/* Frequently Asked Questions */}
       <FAQSection />

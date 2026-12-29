@@ -27,7 +27,7 @@ export default function Navbar({
         <div className="flex items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-xs font-semibold text-amber-900 flex-wrap">
           <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300 font-bold tracking-wide">
             <Sparkles className="w-3 h-3 text-amber-600" />
-            <span>ALL EXAM SUPPORT POSSIBLE • 100% PASSING GUARANTEE ELSE FREE VOUCHER</span>
+            <span>Exam vouchers for AWS, Azure, GCP and more. Order on WhatsApp.</span>
           </span>
           <span className="hidden md:inline text-slate-600">
             • Instant WhatsApp Delivery: <a href="https://wa.me/918604798160" className="text-emerald-700 hover:underline font-bold">+91 86047 98160</a>

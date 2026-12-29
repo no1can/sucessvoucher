@@ -442,7 +442,6 @@ export const INITIAL_VOUCHERS = [
       'Official Microsoft/Pearson VUE voucher',
       'Schedule online or in testing center',
       'Instant SMS & WhatsApp delivery',
-      '100% Passing Guarantee Support'
     ]
   },
   {
@@ -946,53 +945,6 @@ export const INITIAL_VOUCHERS = [
       'Save over 50% instantly',
       'Priority support on WhatsApp'
     ]
-  }
-];
-
-export const TESTIMONIALS = [
-  {
-    id: 1,
-    name: 'Rohit Sharma',
-    role: 'Cloud Architect at TCS',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces',
-    voucher: 'AWS Solutions Architect (SAA-C03)',
-    rating: 5,
-    text: 'Was skeptical at first, but I got the voucher code within 10 minutes on WhatsApp! Applied it on Pearson VUE and the total fee dropped to zero. Cleared my SAA-C03 exam last week. Saved ₹7,000!',
-    date: '2 days ago',
-    verified: true
-  },
-  {
-    id: 2,
-    name: 'Priya Sundaram',
-    role: 'Data Engineer at Cognizant',
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=faces',
-    voucher: 'Databricks Data Engineer Assoc',
-    rating: 5,
-    text: 'Databricks vouchers are so hard to find discounts on. SuccessVoucher provided a genuine Webassessor code that included a free retake! Seamless experience and awesome customer support.',
-    date: '5 days ago',
-    verified: true
-  },
-  {
-    id: 3,
-    name: 'Ankit Verma',
-    role: 'Cybersecurity Analyst',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces',
-    voucher: 'CompTIA Security+ (SY0-701)',
-    rating: 5,
-    text: 'CompTIA official store charges almost 37,000 INR for Security+. Got it here for less than half the price. Applied on Pearson VUE without any hiccup. 100% recommended for serious IT professionals.',
-    date: '1 week ago',
-    verified: true
-  },
-  {
-    id: 4,
-    name: 'Vikram Mehta',
-    role: 'Salesforce Developer',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces',
-    voucher: 'Salesforce Admin & PD1 Vouchers',
-    rating: 5,
-    text: 'Bought combo of Salesforce Admin and PD1. Saved almost ₹17,000 in total. The instructions for applying on Kryterion were super clear. Passed both!',
-    date: '2 weeks ago',
-    verified: true
   }
 ];
 

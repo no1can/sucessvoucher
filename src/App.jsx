@@ -251,7 +251,7 @@ export default function App() {
       {/* Explore by Provider Showcase with Official Logos */}
 
       {/* Main Store Catalog */}
-      <main id="catalog-section" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20">
+      <main id="catalog-section" className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 scroll-mt-20">
         {/* Filters and Tabs */}
         <ProviderFilter
           selectedProvider={selectedProvider}

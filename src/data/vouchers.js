@@ -974,3 +974,6 @@ export const FAQS = [
     a: 'Simply click "Buy on WhatsApp" or message our official WhatsApp (+91 86047 98160). We will confirm your exam code, share direct UPI payment details (PhonePe, GPay, Paytm, BHIM), and deliver your 100% verified voucher code within 10-15 minutes.'
   }
 ];
+
+import prices from './prices.json';
+INITIAL_VOUCHERS.forEach(v => Object.assign(v, prices[v.id]));
